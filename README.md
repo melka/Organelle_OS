@@ -44,11 +44,21 @@ The system supports multiple hardware platforms through a hardware abstraction l
 
 ## Build System
 
+# Install necessary packages
+
+```bash
+sudo apt install -y libsdl2-dev
+```
+Install WiringPi too
+https://github.com/WiringPi/WiringPi
+
+# Build
 The project uses Make with platform-specific targets. The `organelle_cm` platform supports both CM3 and CM4 hardware with a unified codebase:
 ```bash
 # Build for different platforms
 make organelle_cm3      # Organelle M (CM3) binary
 make organelle_cm4      # Organelle 4/S2 (CM4) binary
+make organelle_pi4_esp32 # Organelle with a simple pi4 and esp32 USB controller binary
 make organelle_cm_splash # Boot splash screen
 make sdlpi              # SDL development version
 

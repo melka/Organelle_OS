@@ -24,6 +24,10 @@
     #include "hw_interfaces/CM4OG4.h"
 #endif
 
+#ifdef PI4ESP32_HW
+    #include "hw_interfaces/PI4ESP32.h"
+#endif
+
 #ifdef SDLPI_HW
     #include "hw_interfaces/SDLPi.h"
 #endif
@@ -60,6 +64,10 @@ SimpleWriter oscBuf;
 
 #ifdef CM4OG4_HW
     CM4OG4 controls;
+#endif
+
+#ifdef PI4ESP32_HW
+    PI4ESP32 controls;
 #endif
 
 #ifdef SDLPI_HW

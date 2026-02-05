@@ -47,6 +47,14 @@ obj/cm4/%.o: %.c
 	@mkdir -p $(dir $@)
 	$(CXX) $(CXXFLAGS) -c -o $@ $<
 
+obj/pi4_esp32/%.o: %.cpp
+	@mkdir -p $(dir $@)
+	$(CXX) $(CXXFLAGS) -c -o $@ $<
+
+obj/pi4_esp32/%.o: %.c
+	@mkdir -p $(dir $@)
+	$(CXX) $(CXXFLAGS) -c -o $@ $<
+
 obj/splash/%.o: %.cpp
 	@mkdir -p $(dir $@)
 	$(CXX) $(CXXFLAGS) -c -o $@ $<
@@ -62,6 +70,7 @@ obj/sdlpi/%.o: %.cpp
 # Convert object list to cm3 paths
 cm3_objects = $(addprefix obj/cm3/, $(objects))
 cm4_objects = $(addprefix obj/cm4/, $(objects))
+pi4_esp32_objects = $(addprefix obj/pi4_esp32/, $(objects))
 splash_cm_objects = $(addprefix obj/splash/, $(splash_objects))
 sdlpi_objects = $(addprefix obj/sdlpi/, $(objects))
 
@@ -80,6 +89,11 @@ organelle_cm4 : $(cm4_objects) obj/cm4/hw_interfaces/CM4OG4.o
 	@mkdir -p fw_dir
 	$(CXX) -o fw_dir/mother_cm4 $(cm4_objects) obj/cm4/hw_interfaces/CM4OG4.o -l wiringPi
 
+organelle_pi4_esp32 : CXXFLAGS += -DPI4ESP32_HW -DOLED_30FPS -DMICSEL_SWITCH -DBATTERY_METER -DSTORAGE_INDICATOR -DPWR_SWITCH -DMICSEL_SWITCH -DFIX_ABL_LINK
+organelle_pi4_esp32 : $(pi4_esp32_objects) obj/pi4_esp32/hw_interfaces/PI4ESP32.o
+	@mkdir -p fw_dir
+	$(CXX) -o fw_dir/mother_pi4_esp32 $(pi4_esp32_objects) obj/pi4_esp32/hw_interfaces/PI4ESP32.o -l wiringPi
+
 organelle_cm_splash : CXXFLAGS += -DCM4OG4_HW -DOLED_30FPS -DMICSEL_SWITCH -DBATTERY_METER -DPWR_SWITCH -DMICSEL_SWITCH -DFIX_ABL_LINK
 organelle_cm_splash : $(splash_cm_objects) obj/splash/hw_interfaces/CM4OG4.o
 	@mkdir -p fw_dir
@@ -88,14 +102,14 @@ organelle_cm_splash : $(splash_cm_objects) obj/splash/hw_interfaces/CM4OG4.o
 .PHONY : clean
 
 clean :
-	rm -rf obj fw_dir/splash fw_dir/mother_cm3 fw_dir/mother_cm4 fw_dir/mother
+	rm -rf obj fw_dir/splash fw_dir/mother_cm3 fw_dir/mother_cm4 fw_dir/mother_pi4_esp32 fw_dir/mother
 
 IMAGE_BUILD_VERSION = $(shell cat fw_dir/version)
 IMAGE_BUILD_TAG = $(shell cat fw_dir/buildtag)
 IMAGE_VERSION = $(IMAGE_BUILD_VERSION)$(IMAGE_BUILD_TAG)
 IMAGE_DIR = UpdateOS-$(IMAGE_VERSION)
 
-organelle_cm_deploy : organelle_cm3 organelle_cm4 organelle_cm_splash
+organelle_cm_deploy : organelle_cm3 organelle_cm4 organelle_pi4_esp32 organelle_cm_splash
 	@echo "Updating OS to $(IMAGE_VERSION)"
 	@echo "copying common fw files"
 	rm -fr /home/music/fw_dir
