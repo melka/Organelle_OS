@@ -1,7 +1,7 @@
 import time
 import RPi.GPIO as GPIO
 import os
-import imp
+# import imp
 
 fw_dir = os.getenv("FW_DIR")
 

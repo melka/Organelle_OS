@@ -20,8 +20,8 @@ sleep .1
 kill -9 `cat /tmp/webserver.pid`
 
 # kill SIGTERM
-killall mother mother_cm3 mother_cm4
+killall mother mother_cm3 mother_cm4 mother_pi4_esp32
 sleep .1
 
 # and kill SIGKILL
-killall -s 9 mother mother_cm3 mother_cm4
+killall -s 9 mother mother_cm3 mother_cm4 mother_pi4_esp32

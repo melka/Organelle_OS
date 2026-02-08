@@ -296,7 +296,7 @@ void MainMenu::runPatch(const char* name, const char* arg) {
             args += opts;
 
             // prepare cmd line
-            sprintf(buf, "( cd /tmp/patch ; /usr/bin/pd %s \"%s\" main.pd )&",
+            sprintf(buf, "( cd /tmp/patch ; /usr/bin/puredata %s \"%s\" main.pd )&",
                     args.c_str(),
                     mother.c_str());
 

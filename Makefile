@@ -89,7 +89,7 @@ organelle_cm4 : $(cm4_objects) obj/cm4/hw_interfaces/CM4OG4.o
 	@mkdir -p fw_dir
 	$(CXX) -o fw_dir/mother_cm4 $(cm4_objects) obj/cm4/hw_interfaces/CM4OG4.o -l wiringPi
 
-organelle_pi4_esp32 : CXXFLAGS += -DPI4ESP32_HW -DOLED_30FPS -DMICSEL_SWITCH -DBATTERY_METER -DSTORAGE_INDICATOR -DPWR_SWITCH -DMICSEL_SWITCH -DFIX_ABL_LINK
+organelle_pi4_esp32 : CXXFLAGS += -DPI4ESP32_HW
 organelle_pi4_esp32 : $(pi4_esp32_objects) obj/pi4_esp32/hw_interfaces/PI4ESP32.o
 	@mkdir -p fw_dir
 	$(CXX) -o fw_dir/mother_pi4_esp32 $(pi4_esp32_objects) obj/pi4_esp32/hw_interfaces/PI4ESP32.o -l wiringPi

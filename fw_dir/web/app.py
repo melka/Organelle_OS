@@ -5,7 +5,7 @@ import subprocess
 import urllib.parse
 import werkzeug
 import mimetypes
-import liblo
+import pyliblo3 as liblo
 import file_operations
 
 # osc to og app

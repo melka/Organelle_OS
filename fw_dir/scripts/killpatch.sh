@@ -16,12 +16,12 @@ oscsend localhost 4000 /quit i 1
 sleep .12
 
 #kill all with SIGTERM
-killall pd
+killall puredata
 kill `cat /tmp/pids/*.pid`
 sleep .1
 
 # and kill all with SIGKILL 
-killall -s 9 pd
+killall -s 9 puredata
 kill -9 `cat /tmp/pids/*.pid`
 
 

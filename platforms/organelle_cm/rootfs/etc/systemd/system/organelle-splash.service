@@ -19,7 +19,7 @@ User=root
 Group=root
 
 # Ensure we can access GPIO/hardware
-SupplementaryGroups=gpio spi i2c
+# SupplementaryGroups=gpio spi i2c
 
 # Process priority - higher priority for splash screen
 Nice=-10

@@ -4,7 +4,7 @@ import shutil
 import stat
 import pwd
 
-import liblo
+import pyliblo3 as liblo
 
 # Set up OSC target for organelle app
 try:

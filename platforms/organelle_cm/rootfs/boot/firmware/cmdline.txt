@@ -1,1 +1,1 @@
-console=tty1 root=PARTUUID=44483304-02 rootfstype=ext4 fsck.repair=no ro rootwait cfg80211.ieee80211_regdom=US
+console=tty1 root=PARTUUID=2CC834AE-02 rootfstype=ext4 elevator=deadline fsck.repair=yes rootwait

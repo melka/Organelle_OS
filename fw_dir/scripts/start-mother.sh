@@ -43,9 +43,13 @@ fi
 PLATFORM=$(cat /proc/device-tree/model)
 if echo "$PLATFORM" | grep -q "Compute Module 4"; then
     MOTHER_BIN="mother_cm4"
+elif echo "$PLATFORM" | grep -q "Raspberry Pi 4 Model B"; then
+    MOTHER_BIN="mother_pi4_esp32"
 else
     MOTHER_BIN="mother_cm3"
 fi
+
+echo using binary $M_DIR/$MOTHER_BIN
 
 echo running $M_DIR/$MOTHER_BIN with scripts $FW_DIR/scripts | systemd-cat --identifier=Organelle
 $M_DIR/$MOTHER_BIN 2>&1 | systemd-cat --identifier=Organelle &

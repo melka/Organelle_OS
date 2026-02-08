@@ -2,13 +2,13 @@
 <JWM>
 
 
-     <StartupCommand>
+    <!--<StartupCommand>
        /home/music/fw_dir/scripts/start-mother.sh
     </StartupCommand>
 
      <StartupCommand>
        conky -c /home/music/conkyrc
-    </StartupCommand>
+    </StartupCommand> -->
 
     <!-- The root menu. -->
     <!--RootMenu onroot="12">
